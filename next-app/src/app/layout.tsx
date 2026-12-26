@@ -11,10 +11,9 @@ import FloatingContact from "@/components/FloatingContact";
 import CartNotification from "@/components/CartNotification";
 import QuotePanel from "@/components/QuotePanel";
 import LeadTracker from "@/components/LeadTracker";
-import { GoogleAnalytics } from "@next/third-parties/google";
-
-// GA4 Measurement ID (G-XXXXXXXXXX). Set in Vercel env vars; GA is skipped if empty.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Google Analytics links this container to GA4 measurement ID G-4W57H68SLQ.
+// Load only this Google tag to avoid duplicate analytics traffic.
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-W934K29C";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -97,6 +96,19 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <head>
+        {/* Google tag installation supplied by the Analytics web stream. */}
+        <Script id="google-tag-init" strategy="beforeInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+        <Script
+          id="google-tag-container"
+          src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`}
+          strategy="beforeInteractive"
+        />
         {/* Google Search Console verification */}
         <meta name="google-site-verification" content="pn5AwAPSTE2a5lER7SHva-kUJJkQnpzA0ZPSP0k5ITI" />
         <meta name="google-site-verification" content="f500946794c8c9e8" />
@@ -141,7 +153,6 @@ export default function RootLayout({
         </CartProvider>
         <LeadTracker />
       </body>
-      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }

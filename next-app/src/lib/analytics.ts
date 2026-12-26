@@ -1,7 +1,6 @@
 /**
- * Lead & conversion tracking — sends each event to Google Analytics 4 (gtag)
- * and the Meta (Facebook) Pixel. Safe to call anywhere on the client: if a
- * tool isn't loaded (e.g. GA ID not configured, ad-blocker), it silently no-ops.
+ * Lead & conversion tracking — sends events via the Google tag's gtag queue
+ * and sends lead events to the Meta (Facebook) Pixel when available.
  */
 
 type Params = Record<string, string | number | boolean | undefined>;
