@@ -4,6 +4,7 @@ import { Send, CheckCircle, AlertCircle, Loader2, Building2, User, Mail, Phone, 
 import { useCart } from '../hooks/useCart';
 import { sendQuoteRequest } from '../services/api';
 import { buildWhatsAppQuoteUrl } from '../lib/utils';
+import { trackLead } from '../lib/analytics';
 
 interface QuoteFormProps {
   onSuccess: () => void;
@@ -41,6 +42,11 @@ const QuoteForm: React.FC<QuoteFormProps> = ({ onSuccess, onCancel }) => {
     const success = await sendQuoteRequest(payload);
     
     if (success) {
+      trackLead('quote_form', {
+        lead_type: 'quote_form',
+        items_count: items.length,
+        total_quantity: items.reduce((sum, i) => sum + i.quantity, 0),
+      });
       setStatus('success');
       setTimeout(() => {
         clearQuote();

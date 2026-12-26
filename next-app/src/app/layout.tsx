@@ -10,6 +10,11 @@ import BottomNav from "@/components/BottomNav";
 import FloatingContact from "@/components/FloatingContact";
 import CartNotification from "@/components/CartNotification";
 import QuotePanel from "@/components/QuotePanel";
+import LeadTracker from "@/components/LeadTracker";
+import { GoogleAnalytics } from "@next/third-parties/google";
+
+// GA4 Measurement ID (G-XXXXXXXXXX). Set in Vercel env vars; GA is skipped if empty.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -134,7 +139,9 @@ export default function RootLayout({
           <Footer />
           <BottomNav />
         </CartProvider>
+        <LeadTracker />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
